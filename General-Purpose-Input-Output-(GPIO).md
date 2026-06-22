@@ -121,7 +121,7 @@ The pull resistor configuration is written to the `PUPDR` register via `GPIO_Set
 
 > Reference: [Sections 8.4.9–8.4.10](/docs/sources/STM_referenceManual.pdf)
 
-To enable an alternate function on a pin, the correct function index must be selected. The full mapping of pins to alternate functions is available in [Table 9](/docs/sources/STM_datasheet.pdf) of the datasheet.
+To enable an alternate function on a pin, the correct function index must be selected. The full mapping of pins to alternate functions is available in [Table 9](/docs/sources/STM_datasheet.pdf) of the datasheet and in [container.h](https://github.com/cipryyyy/SAL/blob/main/Kernel/Inc/utils/container.h):
 
 Call `GPIO_SetAF(GPIOx, GPIO_PIN, AlternateFunction)` with the index from that table. The function handles mode configuration internally.
 
