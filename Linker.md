@@ -1,5 +1,3 @@
-# Linker
-
 *See also [C Run-Time](https://github.com/cipryyyy/SAL/wiki/CRT)*
 
 *Documentation of [linker.ld](https://github.com/cipryyyy/SAL/blob/main/Kernel/Startup/linker.ld), used to compile the code and specify where all the section must be written*
