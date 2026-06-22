@@ -1,8 +1,6 @@
-# C Run-Time (CRT)
+*See also [Linker](https://github.com/cipryyyy/SAL/wiki/Linker)*
 
-*See also [Linker](/docs/report/Linker.md)*
-
- Documentation of [`crt.s`](/Kernel/Startup/crt.s), which contains all the vital operation that the microprocessor must execute before and during its usage. It contains:
+ Documentation of [`crt.s`](https://github.com/cipryyyy/SAL/blob/main/Kernel/Startup/crt.s), which contains all the vital operation that the microprocessor must execute before and during its usage. It contains:
 
  * Where is the entry point of the `main()` function
  * Where the SRAM ends
@@ -83,7 +81,7 @@ As we previously stated, we must use thumb instruction, so we have to define all
 .thumb_func
 ```
 
-In the `_reset` part, the first thing that we must do is to copy the global and static values from the FLASH to the RAM, to do so we will exploit the `_sdata` and `_edata` addresses that we defined in the [linker.ld](/Kernel/Startup/linker.ld) file.
+In the `_reset` part, the first thing that we must do is to copy the global and static values from the FLASH to the RAM, to do so we will exploit the `_sdata` and `_edata` addresses that we defined in the [linker.ld](https://github.com/cipryyyy/SAL/blob/main/Kernel/Startup/linker.ld) file.
 
 ```ARM
 .global _reset
