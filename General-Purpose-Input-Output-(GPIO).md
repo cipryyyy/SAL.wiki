@@ -1,5 +1,3 @@
-# General Purpose Input/Output (GPIO)
-
 *See also: [Reset and Clock Control](/docs/report/RCC.md)*
 
 Documentation for [`GPIO.h`](https://github.com/cipryyyy/SAL/blob/main/Kernel/Inc/utils/GPIO.h) and [`GPIO.c`](https://github.com/cipryyyy/SAL/blob/main/Kernel/Src/utils/GPIO.c).
