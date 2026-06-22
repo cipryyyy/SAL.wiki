@@ -1,1 +1,0 @@
-[Return to home-page](https://github.com/cipryyyy/SAL/wiki)
