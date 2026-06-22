@@ -2,7 +2,7 @@
 
 *See also: [Reset and Clock Control](/docs/report/RCC.md)*
 
-Documentation for [`GPIO.h`](/Kernel/Inc/utils/GPIO.h) and [`GPIO.c`](/Kernel/Src/utils/GPIO.c).
+Documentation for [`GPIO.h`](https://github.com/cipryyyy/SAL/blob/main/Kernel/Inc/utils/GPIO.h) and [`GPIO.c`](https://github.com/cipryyyy/SAL/blob/main/Kernel/Src/utils/GPIO.c).
 
 The GPIO library manages pin behavior and state across all available GPIO ports.
 
@@ -20,7 +20,7 @@ To disable the GPIO interface, call `GPIO_DeInit()`.
 
 ## Pin Modes
 
-> Reference: [Section 8.4.1](/docs/sources/STM_referenceManual.pdf)
+> Reference: [Section 8.4.1](https://github.com/cipryyyy/SAL/blob/main/docs/sources/STM_referenceManual.pdf)
 
 Each pin can be configured in one of four operating modes:
 
@@ -35,13 +35,13 @@ The mode is encoded as a 2-bit value and written to the `MODER` register via `GP
 
 ### Input Mode
 
-> Reference: [Section 8.4.5](/docs/sources/STM_referenceManual.pdf)
+> Reference: [Section 8.4.5](https://github.com/cipryyyy/SAL/blob/main/docs/sources/STM_referenceManual.pdf)
 
 In input mode, the pin's logic level is captured in the port's `IDR` register. Use `GPIO_ReadPin()` to read the current value.
 
 ### Output Mode
 
-> Reference: [Section 8.4.6](/docs/sources/STM_referenceManual.pdf)
+> Reference: [Section 8.4.6](https://github.com/cipryyyy/SAL/blob/main/docs/sources/STM_referenceManual.pdf)
 
 In output mode, the pin's logic level can be controlled via three functions:
 
@@ -68,6 +68,8 @@ In analog mode, the pin is connected to the ADC or DAC peripheral. Note that DAC
 ---
 
 ## Pin Type
+
+> Reference: [Section 8.4.2](https://github.com/cipryyyy/SAL/blob/main/docs/sources/STM_referenceManual.pdf)
 
 Pin type controls the electrical behavior of the output driver. Two types are available:
 
