@@ -2,7 +2,7 @@ Welcome to the SAL wiki!
 
 # Table Of Contents
 
-| Guide                                                              	                |      What it does                     	|
+| File                                                              	                |      Description                      	|
 |----------------------------------------------------------------------------------	|---------------------------------------------	|
 | [crt.s](https://github.com/cipryyyy/SAL/wiki/C-Run%E2%80%90Time-(CRT))           	| Initial informations for the microprocessor 	|
 | [linker.ld](https://github.com/cipryyyy/SAL/wiki/Linker)                         	| Linker file                                 	|
