@@ -2,6 +2,15 @@
 
 *Documentation of [linker.ld](https://github.com/cipryyyy/SAL/blob/main/Kernel/Startup/linker.ld), used to compile the code and specify where all the section must be written*
 
+A program is basically splitted in several sections:
+* `text`: This is where the instructions lives
+* `data`: Area of memory where we store defined variables (e.g `int a = 32;`) and constants
+* `bss` : Area of memory where we store non defined variables (e.g. `int b;`)
+* `heap`: Dynamic area memory, it is used by functions like `malloc`
+* `stack`: The stack is where we define local variables, like those inside functions (like the `main` function)
+
+After the compilation phase, we need to link everything, this is **linker**'s job, we define where we want to put datas and it will calculate all the addresses of the final `.elf` file.
+
 ## ENTRY
 
 The first thing the we must define is the entry point, this is necessary to avoid incorrect code optimization (e.g. remove unused function).
@@ -112,3 +121,5 @@ Those are the non defined values, so we just need to store data position in the 
     _ebss = .; 
   } > RAM
 ```
+
+### HEAP
