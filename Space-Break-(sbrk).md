@@ -158,9 +158,59 @@ _sbrk_heap_end += incr;
 return (void *)prev_heap_end;
 ```
 
-## Limitations (so far)
-At the moment, the linker verifies that we have enough free memory to allocate `_min_heap_size` bytes for the heap and `_min_stack_size` bytes for the stack and `_sbrk` just won't grow where we the stack should stop.
+## Memory protection
 
-The problem is that the stack can go over it's space region, the next goal is:
-1. `_sbrk()` also checks where the HEAD of the stack (`sp`) has arrived
-2. The stack checks if it is going to occupy the heap region and stops there, calling the `MemManage_Handler` exception.
+As previously said, the linker just checks al linking-time that we have enough space to allocate $x$ bytes to the heap and $y$ bytes to the stack, at runtime the `_sbrk` ensures that the heap won't overflow in the stack region, but nothing prevents the opposite, so that the stack goes beyond it's limit and write in the heap region (which will eventually cause memory corruption).
+
+To prevent it, in **ARMv7** we have the `__set_MSPLIM` function ([link](https://developer.arm.com/documentation/107656/0101/Registers/Special-purpose-registers/CONTROL-register/Stack-pointer-limit-registers)), but in older version (like the cortex-m4) we must use the *Memory Protection Unit* (`MPU`) ([link](https://medium.com/embedworld/arm-cortex-m-mpu-explained-memory-attributes-access-control-and-more-0061ec43832f)).
+
+To protect it we define a safe memory zone in the [linker.ld](https://github.com/cipryyyy/SAL/blob/main/Kernel/Startup/linker.ld) file, between the heap and the stack and we enable the protection in this zone.
+
+### Setup the MPU
+
+1. Turn off the MPU, in order to modify it it must be off
+
+```C
+MPU_CTRL = 0;
+```
+
+2. Define a new region, in this case `region 0`
+
+```C
+MPU->RNR  = 0x0;
+```
+
+3. Define where the region starts
+
+```C
+MPU_RBAR = (uint32_t)&_ssafety;
+```
+
+4. Define how the access to the region, in this case:
+ * **XN** -> Not executable, `0b1` on bit 28
+ * **Access Privilage** -> no access, `0b000` on bit 24
+ * **Size** -> 32B, so `0b00100` on bit 1
+ * **Enable** -> `0b2` on bit 0
+
+```C
+MPU_RASR = (0b000 << 24) | (1 << 28) | (4 << 1) | 1;
+```
+
+5. Declare what to do if the region is crossed, in our case we want it to cause a MemoryFault (`MEMFAULTENA`), it will call the `MemManage_Handler()`.
+
+```C
+SCB_SHCSR |= (1 << 16);
+```
+
+6. Enable MPU and define background memory for not protected area
+```C
+MPU_CTRL = 0x5;
+```
+
+7. Although the Cortex-M4 core executes instructions in-order, peripheral register updates and instruction prefetching introduce hardware-level asynchrony through the **Write Buffer** (which queues memory/peripheral store operations) and the **Pipeline** (where upcoming instructions are fetched and decoded before the MPU configuration actually takes effect). 
+
+To prevent subsequent code from executing before the MPU is *physically* active and enforcing its rules, two specific hardware barriers must be applied:
+
+```C
+__asm volatile ("dsb" ::: "memory"); //Data Sync Barrier
+__asm volatile ("isb" ::: "memory"); //Instruction Sync Barrier
