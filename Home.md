@@ -1,5 +1,7 @@
 Welcome to the SAL wiki!
 
+Here I've defined all the explanation on how different modules work, the goal is to understand design choices and how each part of the SAL works.
+
 # Table Of Contents
 
 | File                                                              	                |      Description                      	|
